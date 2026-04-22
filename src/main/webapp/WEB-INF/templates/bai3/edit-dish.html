@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa món ăn</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f8fb;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .title {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d7dce3;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+        .hint {
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2 class="title">Chỉnh sửa thông tin món ăn</h2>
+
+    <form th:action="@{|/bai3/edit/${dish.id}|}" th:object="${dish}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label for="name">Tên món ăn</label>
+            <input type="text" id="name" th:field="*{name}" placeholder="Nhập tên món ăn"/>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Giá</label>
+            <input type="number" id="price" th:field="*{price}" min="0" step="1" placeholder="Nhập giá món ăn"/>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Danh mục</label>
+            <input type="text" id="category" th:field="*{category}" placeholder="Nhập danh mục"/>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Mô tả</label>
+            <textarea id="description" th:field="*{description}" placeholder="Nhập mô tả món ăn"></textarea>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            <a th:href="@{/bai3/list}" class="btn btn-secondary">Quay lại</a>
+        </div>
+
+        <p class="hint">Form này dùng <b>th:object</b> và <b>th:field</b> để binding dữ liệu từ Model sang View.</p>
+    </form>
+</div>
+</body>
+</html>
